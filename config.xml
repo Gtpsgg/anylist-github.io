@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b35">
+  <meta name="description" content="Anylist — ruang musik dengan pengalaman mendengarkan yang sederhana dan tenang.">
+  <title>Anylist — Temukan ruang musikmu</title>
+  <style>
+    :root{
+      --navy:#06172d; --navy2:#092849; --blue:#087fca; --cyan:#63d9f4;
+      --ice:#eafaff; --muted:#a9c4d8; --line:rgba(180,226,255,.16);
+      --glass:rgba(10,37,65,.72); --white:#f7fcff;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--white); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:radial-gradient(ellipse at 50% -15%,#14548b 0%,transparent 42%),
+                 radial-gradient(ellipse at 90% 40%,rgba(0,154,220,.13),transparent 32%),var(--navy);
+      overflow-x:hidden;
+    }
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+      background-image:radial-gradient(#b5eaff 1px,transparent 1px);background-size:42px 42px;
+      mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+    a{color:inherit}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{height:78px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.04em;font-size:22px}
+    .brand-mark{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;
+      color:#05213c;background:linear-gradient(145deg,#fff,#6adfff);box-shadow:0 0 25px #36b9ed55;font-weight:950}
+    nav{display:flex;gap:26px;color:#c1d9e9;font-size:14px}
+    nav a{text-decoration:none} nav a:hover{color:white}
+    .hero{min-height:650px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:28px;padding:55px 0 75px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid var(--line);border-radius:99px;
+      background:#0b2b49;color:#aeeaff;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:#5de0ff;box-shadow:0 0 12px #5de0ff}
+    h1{font-size:clamp(46px,6vw,76px);line-height:.99;letter-spacing:-.065em;margin:24px 0 20px;max-width:650px}
+    h1 span{background:linear-gradient(100deg,#fff 10%,#8ce7ff 58%,#48a9ff);color:transparent;background-clip:text}
+    .lead{color:#b6cfe0;font-size:17px;line-height:1.75;max-width:560px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 21px;border-radius:14px;
+      font-weight:750;text-decoration:none;transition:.2s transform,.2s box-shadow;border:1px solid transparent}
+    .btn:hover{transform:translateY(-3px)}
+    .primary{background:linear-gradient(110deg,#9af0ff,#48bfff);color:#03213b;box-shadow:0 12px 35px #23b7ee38}
+    .secondary{border-color:var(--line);background:#ffffff08;color:#e8f8ff}
+    .fine{font-size:12px;color:#8eabc1;margin-top:14px;line-height:1.6}
+    .visual{position:relative;min-height:430px;display:grid;place-items:center}
+    .halo{position:absolute;width:min(430px,90vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#168bd44a 0%,#0c548433 40%,transparent 70%);filter:blur(10px)}
+    .orb{position:relative;width:min(330px,75vw);aspect-ratio:1;border-radius:35%;
+      background:linear-gradient(145deg,#0b4d83,#062347 62%,#04172d);border:1px solid #8be7ff66;
+      box-shadow:inset 0 0 50px #49caff25,0 25px 90px #008bd54a;display:grid;place-items:center;overflow:hidden;
+      animation:float 6s ease-in-out infinite}
+    .orb:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 22%,#b5f5ff22,transparent 48%)}
+    .orb svg{width:75%;position:relative;filter:drop-shadow(0 12px 22px #31b9ff66)}
+    .ring{position:absolute;width:390px;height:110px;border:1px solid #5edcff66;border-radius:50%;transform:rotate(-18deg);bottom:56px;box-shadow:0 0 25px #29baff22}
+    .ring.r2{width:450px;height:140px;transform:rotate(15deg);bottom:45px;opacity:.45}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+    .section{padding:65px 0}
+    .section-head{text-align:center;max-width:680px;margin:0 auto 34px}
+    .section-head h2{font-size:clamp(30px,4vw,43px);letter-spacing:-.045em;margin:0 0 12px}
+    .section-head p{color:var(--muted);line-height:1.7;margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#123657a8,#08213b99);min-height:190px}
+    .icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:#45c9f522;color:#8deaff;font-size:21px;margin-bottom:18px}
+    .card h3{margin:0 0 9px;font-size:18px}.card p{margin:0;color:#a9c4d8;line-height:1.65;font-size:14px}
+    .notice{border:1px solid #65d6ff44;background:#0b3150a8;padding:23px;border-radius:18px;color:#c5dfed;line-height:1.7}
+    .notice strong{color:#fff}
+    .download-panel{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:30px;border-radius:26px;
+      border:1px solid #8bdfff44;background:linear-gradient(120deg,#0b3b61,#0a2747 65%,#09203a);box-shadow:0 20px 70px #00101e66}
+    .download-panel h2{font-size:30px;letter-spacing:-.04em;margin:0 0 9px}.download-panel p{margin:0;color:#b1cbdc;line-height:1.6}
+    footer{padding:35px 0 45px;color:#7898b0;font-size:12px;text-align:center}
+    @media(max-width:780px){nav{gap:13px;font-size:12px}.hero{grid-template-columns:1fr;text-align:center;padding-top:45px}.lead{margin:auto}.actions{justify-content:center}.visual{min-height:360px}.cards{grid-template-columns:1fr}.download-panel{align-items:flex-start;flex-direction:column}.ring{width:330px}}
+    @media(max-width:420px){.wrap{width:min(100% - 28px,1120px)}header{height:68px}nav a:nth-child(2){display:none}.btn{width:100%}.visual{min-height:310px}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="Anylist beranda"><span class="brand-mark">A</span> anylist</a>
+    <nav aria-label="Navigasi">
+      <a href="#tentang">Tentang</a><a href="#fitur">Fitur</a><a href="#download">Unduh</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> YOUR MUSIC, YOUR OCEAN</div>
+        <h1>Temukan ruang musikmu di <span>Anylist.</span></h1>
+        <p class="lead">Nikmati pengalaman mendengarkan musik dalam satu aplikasi dengan tampilan yang sederhana, nuansa biru yang menenangkan, dan ruang untuk menemukan lagu favoritmu.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/Gtpsgg/Anylist/releases/download/Apk/AnyList.apk" target="_blank" rel="noopener noreferrer">↓ Unduh Anylist</a>
+          <a class="btn secondary" href="#tentang">Kenali aplikasinya <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="fine">Unduhan diarahkan langsung ke file APK Anylist di GitHub Releases.</p>
+      </div>
+      <div class="visual" aria-label="Ilustrasi logo Anylist bernuansa lautan">
+        <div class="halo"></div><div class="ring"></div><div class="ring r2"></div>
+        <div class="orb">
+          <svg viewBox="0 0 300 300" role="img" aria-label="Simbol A dengan ombak">
+            <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#a9f1ff"/><stop offset="1" stop-color="#40bfff"/></linearGradient>
+              <linearGradient id="w" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0875d1"/><stop offset=".5" stop-color="#8bf2ff"/><stop offset="1" stop-color="#0875d1"/></linearGradient></defs>
+            <path d="M65 240 130 70Q150 25 172 70L240 240" fill="none" stroke="url(#a)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M76 192Q125 155 165 183T238 174Q211 230 163 211T76 230Q104 204 145 207" fill="url(#w)" stroke="#b9f8ff" stroke-width="3"/>
+            <path d="M135 123l13 13 25-29M183 124h30M183 151h39" fill="none" stroke="#eaffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang" class="section wrap">
+      <div class="section-head"><h2>Lebih dari sekadar pemutar musik.</h2><p>Anylist membawa identitas lautan: luas untuk dijelajahi, tenang untuk dinikmati, dan dalam untuk menemani setiap suasana.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">♫</div><h3>Musik dalam satu tempat</h3><p>Temukan dan nikmati koleksi musik melalui pengalaman aplikasi yang dirancang ringkas.</p></article>
+        <article class="card"><div class="icon">≈</div><h3>Nuansa yang menenangkan</h3><p>Warna biru laut, tampilan bersih, dan pengalaman visual yang terasa ringan.</p></article>
+        <article class="card"><div class="icon">✦</div><h3>Dibuat untuk dinikmati</h3><p>Fokus pada pengalaman mendengarkan, dengan antarmuka yang mudah dipahami.</p></article>
+      </div>
+    </section>
+
+    <section id="fitur" class="section wrap">
+      <div class="section-head"><h2>Musik gratis, tanpa biaya berlangganan?</h2><p>Informasi biaya dan ketersediaan musik bergantung pada versi aplikasi serta sumber audio yang digunakan.</p></div>
+      <div class="notice"><strong>Catatan penting:</strong> Halaman ini belum dapat memverifikasi bahwa Anylist gratis selamanya, bahwa seluruh musik bebas biaya, atau bahwa file unduhan bebas virus. Sebelum memasang, periksa sumber file, izin aplikasi, dan hasil pemindaian keamanan. Pastikan musik yang diputar disediakan secara legal oleh pemilik hak atau layanan terkait.</div>
+    </section>
+
+    <section id="download" class="section wrap">
+      <div class="download-panel">
+        <div><h2>Siap menjelajahi Anylist?</h2><p>Unduh file APK Anylist langsung dari GitHub Releases.</p></div>
+        <a class="btn primary" href="https://github.com/Gtpsgg/Anylist/releases/download/Apk/AnyList.apk" target="_blank" rel="noopener noreferrer">Unduh Anylist APK ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">© <span id="year"></span> Anylist. Made for a calmer listening experience.<br>Halaman ini adalah situs informasi/unduhan, bukan pemindai keamanan atau penyedia file.</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
